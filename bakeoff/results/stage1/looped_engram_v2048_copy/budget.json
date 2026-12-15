@@ -1,0 +1,16 @@
+{
+  "name": "looped_engram",
+  "arch": "rwkv",
+  "codec": "learned_2bit",
+  "vocab": 2048,
+  "shape": "rwkv d256 U3xP6 ffn960",
+  "unique_params_M": 3.03,
+  "effective_params_M": 5.59,
+  "rom_Mbit": 8.79,
+  "rom_banks": 68,
+  "sram_KiB": 26.1,
+  "sram_banks": 7,
+  "macro_mm2": 5.25,
+  "logic_headroom_mm2": 4.75,
+  "fits_gate": true
+}

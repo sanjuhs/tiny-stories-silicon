@@ -1,0 +1,8 @@
+{"candidate": "looped_engram", "arch": "rwkv", "step": 250, "tokens_M": 4.1, "val_bpb": 1.30049, "ce_loss": 3.25069, "kl_loss": 2.65099, "elapsed_s": 170.2}
+{"candidate": "looped_engram", "arch": "rwkv", "step": 500, "tokens_M": 8.19, "val_bpb": 1.060893, "ce_loss": 2.65124, "kl_loss": 1.63336, "elapsed_s": 342.0}
+{"candidate": "looped_engram", "arch": "rwkv", "step": 750, "tokens_M": 12.29, "val_bpb": 0.987806, "ce_loss": 2.45687, "kl_loss": 1.37602, "elapsed_s": 515.0}
+{"candidate": "looped_engram", "arch": "rwkv", "step": 1000, "tokens_M": 16.38, "val_bpb": 0.942833, "ce_loss": 2.33809, "kl_loss": 1.22616, "elapsed_s": 688.7}
+{"candidate": "looped_engram", "arch": "rwkv", "step": 1250, "tokens_M": 20.48, "val_bpb": 0.913091, "ce_loss": 2.2563, "kl_loss": 1.10727, "elapsed_s": 862.5}
+{"candidate": "looped_engram", "arch": "rwkv", "step": 1500, "tokens_M": 24.58, "val_bpb": 0.891912, "ce_loss": 2.23822, "kl_loss": 1.02012, "elapsed_s": 1036.5}
+{"candidate": "looped_engram", "arch": "rwkv", "step": 1750, "tokens_M": 28.67, "val_bpb": 0.877767, "ce_loss": 2.15879, "kl_loss": 0.97899, "elapsed_s": 1210.5}
+{"candidate": "looped_engram", "arch": "rwkv", "step": 2000, "tokens_M": 32.77, "val_bpb": 0.87005, "ce_loss": 2.16222, "kl_loss": 0.96, "elapsed_s": 1384.5}

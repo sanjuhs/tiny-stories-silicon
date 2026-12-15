@@ -1,0 +1,16 @@
+{
+  "name": "vq_lfsr_1b",
+  "arch": "rwkv",
+  "codec": "vq_lfsr_1b",
+  "vocab": 2048,
+  "shape": "rwkv d256 U6xP6 ffn960",
+  "unique_params_M": 5.37,
+  "effective_params_M": 5.37,
+  "rom_Mbit": 7.46,
+  "rom_banks": 57,
+  "sram_KiB": 26.1,
+  "sram_banks": 7,
+  "macro_mm2": 4.53,
+  "logic_headroom_mm2": 5.47,
+  "fits_gate": true
+}

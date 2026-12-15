@@ -1,0 +1,20 @@
+{
+  "name": "gqa7L_d256_swiglu640_3bit_g64",
+  "best_canon_bpb": 0.520089,
+  "tokens_M": 1572.86,
+  "silicon_ledger": {
+    "name": "gqa7L_d256_swiglu640_3bit_g64",
+    "total_params_M": 4.73,
+    "trunk_params_M": 4.41,
+    "rom_Mbit": 15.86,
+    "custom_rom_banks_256k": 61,
+    "custom_rom_mm2": 6.805,
+    "sram_KiB": 21.5,
+    "custom_sram_banks_4k": 6,
+    "custom_sram_mm2": 0.432,
+    "custom_macro_mm2": 7.237,
+    "logic_headroom_mm2": 2.763,
+    "fits_custom_10mm2": true
+  },
+  "sample_story": "Once upon a time, a little girl named Lily lived in a small house. She loved to play with her toys and eat yummy food. One day, she found an empty bag in her room. Lily did not know what to do with it.\nLily decided to open the empty bag. She took a small knife and tried to cut the empty bag. But it was too hard for her to cut. Lily was sad, but she did not give up.\nThen, Lily had an idea. She found a small stick and used it to cut the empty bag. Now, she could reach"
+}

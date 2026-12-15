@@ -1,0 +1,21 @@
+{
+  "name": "yoco7L_ctx512_d256_swiglu640_3bit_g64",
+  "best_canon_bpb": 0.522395,
+  "tokens_M": 1310.72,
+  "cumulative_tokens_M": 2883.58,
+  "silicon_ledger": {
+    "name": "yoco7L_ctx512_d256_swiglu640_3bit_g64",
+    "total_params_M": 4.72,
+    "trunk_params_M": 4.39,
+    "rom_Mbit": 15.81,
+    "custom_rom_banks_256k": 61,
+    "custom_rom_mm2": 6.805,
+    "sram_KiB": 23.81,
+    "custom_sram_banks_4k": 6,
+    "custom_sram_mm2": 0.432,
+    "custom_macro_mm2": 7.237,
+    "logic_headroom_mm2": 2.763,
+    "fits_custom_10mm2": true
+  },
+  "sample_story": "Once upon a time, a little girl named Lily went for a walk in the wild woods. She saw a big tree with many fruits on it. Lily wanted to pick some fruit, but she had to be careful not to fall.\nLily saw her friend Tom by the tree. \"Tom, come look at the fruit I found!\" she said. Tom looked at the fruit and was scared. He did not want to get hurt, so he picked some. He gave the fruit to Lily.\n\"Thank you, Tom!\" said Lily. They both sat under the tree and enjoyed the fruit. They were happy they could help each"
+}

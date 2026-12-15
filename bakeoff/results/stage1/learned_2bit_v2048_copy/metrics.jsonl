@@ -1,0 +1,8 @@
+{"candidate": "learned_2bit", "arch": "rwkv", "step": 250, "tokens_M": 4.1, "val_bpb": 1.261101, "ce_loss": 3.15185, "kl_loss": 2.49625, "elapsed_s": 119.5}
+{"candidate": "learned_2bit", "arch": "rwkv", "step": 500, "tokens_M": 8.19, "val_bpb": 1.048353, "ce_loss": 2.61498, "kl_loss": 1.57758, "elapsed_s": 240.3}
+{"candidate": "learned_2bit", "arch": "rwkv", "step": 750, "tokens_M": 12.29, "val_bpb": 0.976577, "ce_loss": 2.43144, "kl_loss": 1.3353, "elapsed_s": 361.9}
+{"candidate": "learned_2bit", "arch": "rwkv", "step": 1000, "tokens_M": 16.38, "val_bpb": 0.935947, "ce_loss": 2.31889, "kl_loss": 1.19693, "elapsed_s": 483.9}
+{"candidate": "learned_2bit", "arch": "rwkv", "step": 1250, "tokens_M": 20.48, "val_bpb": 0.906105, "ce_loss": 2.23743, "kl_loss": 1.07843, "elapsed_s": 606.1}
+{"candidate": "learned_2bit", "arch": "rwkv", "step": 1500, "tokens_M": 24.58, "val_bpb": 0.88506, "ce_loss": 2.2292, "kl_loss": 1.0012, "elapsed_s": 728.3}
+{"candidate": "learned_2bit", "arch": "rwkv", "step": 1750, "tokens_M": 28.67, "val_bpb": 0.870361, "ce_loss": 2.14095, "kl_loss": 0.95204, "elapsed_s": 850.6}
+{"candidate": "learned_2bit", "arch": "rwkv", "step": 2000, "tokens_M": 32.77, "val_bpb": 0.863713, "ce_loss": 2.14416, "kl_loss": 0.94042, "elapsed_s": 973.0}

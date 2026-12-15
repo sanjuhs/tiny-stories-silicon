@@ -1,0 +1,53 @@
+[
+  {
+    "name": "arm1_mla8L_d320_2bit_g64",
+    "total_params_M": 6.77,
+    "trunk_params_M": 6.39,
+    "rom_Mbit": 16.06,
+    "rom_MiB": 1.915,
+    "custom_rom_banks_256k": 62,
+    "custom_rom_mm2": 6.916,
+    "sram_KiB": 23.75,
+    "custom_sram_banks_4k": 6,
+    "custom_sram_mm2": 0.432,
+    "custom_macro_mm2": 7.348,
+    "logic_headroom_mm2": 2.652,
+    "fits_custom_10mm2": true,
+    "std_macro_mm2_if_openram_rom32k": 8.697,
+    "area_saved_by_custom_macros_mm2": 1.348
+  },
+  {
+    "name": "arm2_mla7L_d320_mixed3a2f_g64",
+    "total_params_M": 5.98,
+    "trunk_params_M": 5.59,
+    "rom_Mbit": 15.93,
+    "rom_MiB": 1.899,
+    "custom_rom_banks_256k": 61,
+    "custom_rom_mm2": 6.805,
+    "sram_KiB": 23.12,
+    "custom_sram_banks_4k": 6,
+    "custom_sram_mm2": 0.432,
+    "custom_macro_mm2": 7.237,
+    "logic_headroom_mm2": 2.763,
+    "fits_custom_10mm2": true,
+    "std_macro_mm2_if_openram_rom32k": 8.632,
+    "area_saved_by_custom_macros_mm2": 1.395
+  },
+  {
+    "name": "arm3_mla10L_d288_2bit_g64",
+    "total_params_M": 6.82,
+    "trunk_params_M": 6.44,
+    "rom_Mbit": 16.13,
+    "rom_MiB": 1.923,
+    "custom_rom_banks_256k": 62,
+    "custom_rom_mm2": 6.916,
+    "sram_KiB": 23.94,
+    "custom_sram_banks_4k": 6,
+    "custom_sram_mm2": 0.432,
+    "custom_macro_mm2": 7.348,
+    "logic_headroom_mm2": 2.652,
+    "fits_custom_10mm2": true,
+    "std_macro_mm2_if_openram_rom32k": 8.762,
+    "area_saved_by_custom_macros_mm2": 1.413
+  }
+]

@@ -1,0 +1,8 @@
+{"candidate": "vq_learned_2b", "arch": "rwkv", "step": 250, "tokens_M": 4.1, "val_bpb": 1.273451, "ce_loss": 3.1937, "kl_loss": 2.55125, "elapsed_s": 104.9}
+{"candidate": "vq_learned_2b", "arch": "rwkv", "step": 500, "tokens_M": 8.19, "val_bpb": 1.064337, "ce_loss": 2.65029, "kl_loss": 1.64742, "elapsed_s": 209.7}
+{"candidate": "vq_learned_2b", "arch": "rwkv", "step": 750, "tokens_M": 12.29, "val_bpb": 0.992068, "ce_loss": 2.45785, "kl_loss": 1.37649, "elapsed_s": 314.5}
+{"candidate": "vq_learned_2b", "arch": "rwkv", "step": 1000, "tokens_M": 16.38, "val_bpb": 0.950349, "ce_loss": 2.35794, "kl_loss": 1.24696, "elapsed_s": 419.2}
+{"candidate": "vq_learned_2b", "arch": "rwkv", "step": 1250, "tokens_M": 20.48, "val_bpb": 0.921033, "ce_loss": 2.27484, "kl_loss": 1.12219, "elapsed_s": 523.9}
+{"candidate": "vq_learned_2b", "arch": "rwkv", "step": 1500, "tokens_M": 24.58, "val_bpb": 0.899182, "ce_loss": 2.25116, "kl_loss": 1.04156, "elapsed_s": 628.6}
+{"candidate": "vq_learned_2b", "arch": "rwkv", "step": 1750, "tokens_M": 28.67, "val_bpb": 0.884893, "ce_loss": 2.18482, "kl_loss": 1.00029, "elapsed_s": 733.3}
+{"candidate": "vq_learned_2b", "arch": "rwkv", "step": 2000, "tokens_M": 32.77, "val_bpb": 0.877067, "ce_loss": 2.17642, "kl_loss": 0.98224, "elapsed_s": 838.0}

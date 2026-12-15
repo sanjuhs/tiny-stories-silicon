@@ -1,0 +1,16 @@
+{
+  "name": "fewstate_rwkv_2bit",
+  "arch": "rwkv",
+  "codec": "learned_2bit",
+  "vocab": 2048,
+  "shape": "rwkv d256 U6xP6 ffn800",
+  "unique_params_M": 3.44,
+  "effective_params_M": 3.44,
+  "rom_Mbit": 9.25,
+  "rom_banks": 71,
+  "sram_KiB": 12.8,
+  "sram_banks": 4,
+  "macro_mm2": 5.08,
+  "logic_headroom_mm2": 4.92,
+  "fits_gate": true
+}

@@ -1,0 +1,8 @@
+{"candidate": "mla_2bit", "arch": "mla", "step": 250, "tokens_M": 4.1, "val_bpb": 1.31521, "ce_loss": 3.33678, "kl_loss": 2.63975, "elapsed_s": 70.2}
+{"candidate": "mla_2bit", "arch": "mla", "step": 500, "tokens_M": 8.19, "val_bpb": 1.098063, "ce_loss": 2.73751, "kl_loss": 1.70259, "elapsed_s": 141.7}
+{"candidate": "mla_2bit", "arch": "mla", "step": 750, "tokens_M": 12.29, "val_bpb": 1.017011, "ce_loss": 2.50709, "kl_loss": 1.40708, "elapsed_s": 213.6}
+{"candidate": "mla_2bit", "arch": "mla", "step": 1000, "tokens_M": 16.38, "val_bpb": 0.961346, "ce_loss": 2.37688, "kl_loss": 1.24867, "elapsed_s": 285.8}
+{"candidate": "mla_2bit", "arch": "mla", "step": 1250, "tokens_M": 20.48, "val_bpb": 0.92213, "ce_loss": 2.28037, "kl_loss": 1.09299, "elapsed_s": 358.1}
+{"candidate": "mla_2bit", "arch": "mla", "step": 1500, "tokens_M": 24.58, "val_bpb": 0.89979, "ce_loss": 2.25075, "kl_loss": 1.0021, "elapsed_s": 430.5}
+{"candidate": "mla_2bit", "arch": "mla", "step": 1750, "tokens_M": 28.67, "val_bpb": 0.882365, "ce_loss": 2.18108, "kl_loss": 0.95081, "elapsed_s": 502.9}
+{"candidate": "mla_2bit", "arch": "mla", "step": 2000, "tokens_M": 32.77, "val_bpb": 0.873033, "ce_loss": 2.17741, "kl_loss": 0.93491, "elapsed_s": 575.4}

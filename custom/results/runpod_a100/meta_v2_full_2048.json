@@ -1,0 +1,10 @@
+{
+  "vocab_size": 2048,
+  "eos_id": 0,
+  "train_stories": 2717495,
+  "train_tokens": 597207246,
+  "train_bytes": 2188612728,
+  "val_stories": 5000,
+  "val_tokens": 1075934,
+  "val_bytes": 3957130
+}

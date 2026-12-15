@@ -1,0 +1,16 @@
+{
+  "name": "learned_2bit",
+  "arch": "rwkv",
+  "codec": "learned_2bit",
+  "vocab": 2048,
+  "shape": "rwkv d256 U4xP4 ffn960",
+  "unique_params_M": 3.67,
+  "effective_params_M": 3.67,
+  "rom_Mbit": 9.43,
+  "rom_banks": 72,
+  "sram_KiB": 18.9,
+  "sram_banks": 5,
+  "macro_mm2": 5.27,
+  "logic_headroom_mm2": 4.73,
+  "fits_gate": true
+}

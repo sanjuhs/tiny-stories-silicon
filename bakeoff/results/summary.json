@@ -1,0 +1,21 @@
+{
+  "stage0": {
+    "transformer_v2048": 0.616854,
+    "transformer_v4096": 0.607714,
+    "rwkv_v2048": 0.746789
+  },
+  "stage1": {
+    "wave2_mla_int4basis_fwht": 0.873563,
+    "wave2_mla_int4basis_nofwht": 0.878239,
+    "mla_2bit_copy": 0.86511,
+    "mla_2bit_nocopy": 0.873033,
+    "fewstate_rwkv_2bit_copy": 0.874402,
+    "mixed_twn_int4_copy": 0.887168,
+    "learned_2bit_copy": 0.863713,
+    "vq_learned_2b_copy": 0.877067,
+    "vq_lfsr_1b_copy": 0.9184,
+    "looped_lora_copy": 0.872048,
+    "looped_engram_copy": 0.87005
+  },
+  "total_elapsed_s": 12779.3
+}

@@ -1,0 +1,16 @@
+{
+  "name": "mla_2bit",
+  "arch": "mla",
+  "codec": "learned_2bit",
+  "vocab": 2048,
+  "shape": "mla d256 U5xP5 ffn960",
+  "unique_params_M": 3.47,
+  "effective_params_M": 3.47,
+  "rom_Mbit": 8.99,
+  "rom_banks": 69,
+  "sram_KiB": 17.9,
+  "sram_banks": 5,
+  "macro_mm2": 5.07,
+  "logic_headroom_mm2": 4.93,
+  "fits_gate": true
+}

@@ -1,0 +1,10 @@
+{"arch": "transformer", "vocab_size": 4096, "step": 300, "tokens_M": 4.92, "val_bpb": 1.055833, "train_loss": 2.76621, "elapsed_s": 88.3}
+{"arch": "transformer", "vocab_size": 4096, "step": 600, "tokens_M": 9.83, "val_bpb": 0.852757, "train_loss": 2.19354, "elapsed_s": 151.5}
+{"arch": "transformer", "vocab_size": 4096, "step": 900, "tokens_M": 14.75, "val_bpb": 0.76697, "train_loss": 2.02449, "elapsed_s": 214.9}
+{"arch": "transformer", "vocab_size": 4096, "step": 1200, "tokens_M": 19.66, "val_bpb": 0.71715, "train_loss": 1.92076, "elapsed_s": 278.2}
+{"arch": "transformer", "vocab_size": 4096, "step": 1500, "tokens_M": 24.58, "val_bpb": 0.683627, "train_loss": 1.8073, "elapsed_s": 341.3}
+{"arch": "transformer", "vocab_size": 4096, "step": 1800, "tokens_M": 29.49, "val_bpb": 0.658835, "train_loss": 1.68878, "elapsed_s": 404.4}
+{"arch": "transformer", "vocab_size": 4096, "step": 2100, "tokens_M": 34.41, "val_bpb": 0.638822, "train_loss": 1.74385, "elapsed_s": 467.9}
+{"arch": "transformer", "vocab_size": 4096, "step": 2400, "tokens_M": 39.32, "val_bpb": 0.623566, "train_loss": 1.62157, "elapsed_s": 531.0}
+{"arch": "transformer", "vocab_size": 4096, "step": 2700, "tokens_M": 44.24, "val_bpb": 0.613699, "train_loss": 1.61462, "elapsed_s": 593.9}
+{"arch": "transformer", "vocab_size": 4096, "step": 3000, "tokens_M": 49.15, "val_bpb": 0.607714, "train_loss": 1.6842, "elapsed_s": 656.9}
