@@ -1,25 +1,54 @@
-"""Check archived headline numbers without downloading a model or dataset."""
-from pathlib import Path
+"""Check the archived numbers offline, including when Python runs with -O."""
+from collections import Counter
 import json
-def read(path):
-    return json.loads(path.read_text())
-rwkv=next(Path('bakeoff/results/stage1').glob('fewstate_rwkv*'))
-b=read(rwkv/'budget.json')
-assert 'too big to fly' in (rwkv/'sample_story.txt').read_text()
-assert b['rom_banks']==71 and b['sram_KiB']==12.8
-print('RWKV FP16 bits / estimated ROM bits',round(16*b['unique_params_M']/b['rom_Mbit'],2))
-for name in ('gqa7L','yoco7L'):
-    folder=next(Path('custom/results/runpod_a100').glob(name+'*'))
-    score=min(json.loads(line)['canon_bpb_quant'] for line in (folder/'metrics.jsonl').read_text().splitlines())
-    assert score==read(folder/'summary.json')['best_canon_bpb']
-    print(name,score,'bits/byte')
-d=read(Path('custom/results/floorplan_sky130/floorplan_verified.json'))
-rects=[]
-for m in d['placements']:
-    x,y=m['x_um'],m['y_um']
-    r,t=x+m['w_um'],y+m['h_um']
-    assert 0<=x<r<=3162 and 0<=y<t<=3162
-    assert all(r<=a or x>=c or t<=b or y>=e for a,b,c,e in rects),m
-    rects.append((x,y,r,t))
-assert len(rects)==68 and sum(m['kind']=='rom' for m in d['placements'])==62
-print('68 memory rectangles within die, no overlap')
+from math import ceil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+RESULTS = ROOT / "custom/results"
+
+
+def check_budget():
+    run = ROOT / "bakeoff/results/stage1/fewstate_rwkv_2bit_v2048_copy"
+    budget = json.loads((run / "budget.json").read_text())
+    if "too big to fly" not in (run / "sample_story.txt").read_text():
+        raise ValueError("RWKV sample differs from the quoted story")
+    banks = ceil(budget["rom_Mbit"] * 1e6 / (128 * 1024))
+    ratio = 16 * budget["unique_params_M"] / budget["rom_Mbit"]
+    if not (banks == budget["rom_banks"] == 71 and budget["sram_KiB"] == 12.8 and round(ratio, 2) == 5.95):
+        raise ValueError("RWKV budget disagrees with the recorded bank count, SRAM or ratio")
+    print("RWKV FP16 bits / estimated ROM bits", round(ratio, 2))
+
+
+def check_score(run):
+    folder = RESULTS / "runpod_a100" / run
+    metrics = (folder / "metrics.jsonl").read_text().splitlines()
+    best = min(json.loads(line)["canon_bpb_quant"] for line in metrics)
+    if best != json.loads((folder / "summary.json").read_text())["best_canon_bpb"]:
+        raise ValueError(f"{run} summary disagrees with the best logged score {best}")
+    print(run.split("_")[0], best, "bits/byte")
+
+
+def check_floorplan():
+    data = json.loads((RESULTS / "floorplan_sky130/floorplan_verified.json").read_text())
+    counts = Counter(m["kind"] for m in data["placements"])
+    if data["openroad_exit_code"] != 0 or counts != {"rom": 62, "sram": 6}:
+        raise ValueError(f"Expected a successful run with 62 ROM and 6 SRAM banks, got {counts}")
+    rectangles = []
+    for macro in data["placements"]:
+        x, y = macro["x_um"], macro["y_um"]
+        right, top = x + macro["w_um"], y + macro["h_um"]
+        if not (0 <= x < right <= 3162 and 0 <= y < top <= 3162):
+            raise ValueError(f"{macro['name']} outside the die or empty")
+        for left, bottom, r, t, name in rectangles:
+            if x < r and right > left and y < t and top > bottom:
+                raise ValueError(f"{macro['name']} overlaps {name}")
+        rectangles.append((x, y, right, top, macro["name"]))
+    print("68 memory rectangles within die, no overlap")
+
+
+if __name__ == "__main__":
+    check_budget()
+    check_score("gqa7L_d256_swiglu640_3bit_g64")
+    check_score("yoco7L_ctx512_d256_swiglu640_3bit_g64")
+    check_floorplan()

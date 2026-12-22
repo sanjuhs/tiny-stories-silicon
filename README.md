@@ -10,6 +10,10 @@ This is a **pre-silicon study**. The three experiments below answer different pa
 
 ![Placement of 62 ROM banks and six SRAM banks using abstract memory footprints](figures/die.png)
 
+## Review the hardware
+
+Start with the [MAC and vector walkthrough](rtl/README.md). Run `bash rtl/check_arithmetic.sh` in a full Git clone to compare the arithmetic blocks with the original RTL. No GPU or PDK is needed for this check.
+
 ## 1 · Count the bits
 
 The [RWKV budget](bakeoff/results/stage1/fewstate_rwkv_2bit_v2048_copy/budget.json) estimates 3.44M parameters, a learned 2-bit trunk and 12.8 KiB of active memory. Multiplying the rounded parameter count by 16 gives a 55.04 Mbit FP16 reference. The [budget calculation](bakeoff/budget.py) includes vocabulary storage, encoding costs and a 3% allowance. The result is **9.25 Mbit**, about one sixth of the reference. This is an estimate before bank rounding, not a measured binary size. At 128 Kib per bank that requires 71 banks.

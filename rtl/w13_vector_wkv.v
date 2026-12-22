@@ -1,8 +1,7 @@
 `default_nettype none
 
-// Bit-Exact Q20.11 (32-bit) Shared Vector / Norm / WKV-7 / Activation Unit
-// Pipelined 2-stage multiplier + exact power-of-2 activation quantizer + ReLU^2 zero-skip flag.
-// Matches w13_int_ref.py (Q = 11, ONE = 2048) to 0-LSB while closing 9-corner STA cleanly!
+// Registered vector operations with 11 fractional bits. The accumulator
+// uses the full product. The vector result uses a truncated 16-bit slice.
 module w13_vector_wkv (
     input  wire               clk,
     input  wire               rst_n,
@@ -16,7 +15,8 @@ module w13_vector_wkv (
     output reg  signed [15:0] y,
     output reg                y_nonzero
 );
-    // Pipelined stage-1 multiply (cuts critical path in half for SS 100C 1.60V closure!)
+    // Capture operands and opcode together. An idle cycle still drains
+    // the preceding operation. acc_clr acts at writeback, without a delay.
     reg signed [31:0] prod_r;
     reg signed [15:0] a_r, c_r;
     reg [2:0]         op_r;
@@ -45,30 +45,30 @@ module w13_vector_wkv (
     wire [31:0] relu2_sq = a_pos * a_pos;
     wire signed [15:0] relu2_q11 = (|relu2_sq[31:26]) ? 16'sd32767 : {1'b0, relu2_sq[25:11]};
 
-    // Piecewise-linear Sigmoid / Tanh / Decay in Q4.11
-    wire signed [15:0] sig_raw  = 16'sd1024 + (a_r >>> 2);
-    wire signed [15:0] sig_q11  = (sig_raw < 16'sd0) ? 16'sd0 : (sig_raw > 16'sd2048) ? 16'sd2048 : sig_raw;
-    wire signed [15:0] tanh_q11 = (a_r < -16'sd2048) ? -16'sd2048 : (a_r > 16'sd2048) ? 16'sd2048 : a_r;
-    wire signed [15:0] dec_raw  = 16'sd2048 + (a_r >>> 1);
-    wire signed [15:0] dec_q11  = (dec_raw < 16'sd16) ? 16'sd16 : (dec_raw > 16'sd2048) ? 16'sd2048 : dec_raw;
+    function automatic signed [15:0] clamp;
+        input signed [15:0] value, low, high;
+        begin
+            clamp = value < low ? low : value > high ? high : value;
+        end
+    endfunction
 
-    // Power-of-2 dynamic INT8 shift calculator (quant_act_pow2, ZERO divider!)
+    // Keep seven magnitude bits. Scanning upwards leaves the highest set bit.
     wire [15:0] mag = a_r[15] ? (~a_r + 16'd1) : a_r;
     reg [3:0] pow2_sh;
+    integer bit_index;
     always @(*) begin
-        if      (mag[15]) pow2_sh = 4'd9;
-        else if (mag[14]) pow2_sh = 4'd8;
-        else if (mag[13]) pow2_sh = 4'd7;
-        else if (mag[12]) pow2_sh = 4'd6;
-        else if (mag[11]) pow2_sh = 4'd5;
-        else if (mag[10]) pow2_sh = 4'd4;
-        else if (mag[9])  pow2_sh = 4'd3;
-        else if (mag[8])  pow2_sh = 4'd2;
-        else if (mag[7])  pow2_sh = 4'd1;
-        else              pow2_sh = 4'd0;
+        pow2_sh = 0;
+        for (bit_index = 7; bit_index <= 15; bit_index = bit_index + 1)
+            if (mag[bit_index]) pow2_sh = bit_index[3:0] - 4'd6;
     end
 
-    wire signed [15:0] clamp8 = (a_r > 16'sd127) ? 16'sd127 : (a_r < -16'sd127) ? -16'sd127 : a_r;
+    // Compute the flag after 16-bit truncation, including on MIX overflow.
+    function automatic [16:0] with_flag;
+        input [15:0] value;
+        begin
+            with_flag = {|value, value};
+        end
+    endfunction
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
@@ -83,14 +83,14 @@ module w13_vector_wkv (
 
             if (en_r) begin
                 case (op_r)
-                    3'd0: begin y <= prod_q11;          y_nonzero <= (prod_q11 != 16'sd0); end
-                    3'd1: begin y <= c_r + prod_q11;    y_nonzero <= ((c_r + prod_q11) != 16'sd0); end
-                    3'd2: begin y <= relu2_q11;         y_nonzero <= (relu2_q11 != 16'sd0); end
-                    3'd3: begin y <= sig_q11;           y_nonzero <= (sig_q11 != 16'sd0); end
-                    3'd4: begin y <= tanh_q11;          y_nonzero <= (tanh_q11 != 16'sd0); end
-                    3'd5: begin y <= dec_q11;           y_nonzero <= 1'b1; end
-                    3'd6: begin y <= {12'd0, pow2_sh};  y_nonzero <= (pow2_sh != 4'd0); end
-                    3'd7: begin y <= clamp8;            y_nonzero <= (clamp8 != 16'sd0); end
+                    3'd0: {y_nonzero, y} <= with_flag(prod_q11);
+                    3'd1: {y_nonzero, y} <= with_flag(c_r + prod_q11);
+                    3'd2: {y_nonzero, y} <= with_flag(relu2_q11);
+                    3'd3: {y_nonzero, y} <= with_flag(clamp(16'sd1024 + (a_r >>> 2), 0, 2048));
+                    3'd4: {y_nonzero, y} <= with_flag(clamp(a_r, -2048, 2048));
+                    3'd5: {y_nonzero, y} <= {1'b1, clamp(16'sd2048 + (a_r >>> 1), 16, 2048)};
+                    3'd6: {y_nonzero, y} <= with_flag({12'd0, pow2_sh});
+                    3'd7: {y_nonzero, y} <= with_flag(clamp(a_r, -127, 127));
                 endcase
             end
         end
