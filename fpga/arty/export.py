@@ -1,4 +1,5 @@
-"""Build the two private ROM images and a small offline serial test fixture."""
+"""Build the two FPGA ROM images and a small offline serial test fixture."""
+import argparse
 from pathlib import Path
 import sys
 
@@ -33,4 +34,6 @@ def export(model, out, archive=None):
 
 
 if __name__ == "__main__":
-    export(ref.W13IntegerChipModel(), HERE / "build", ref.MODEL_ROOT / "bos_logits_q11.i32")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=HERE / "build")
+    export(ref.W13IntegerChipModel(), parser.parse_args().out, ref.MODEL_ROOT / "bos_logits_q11.i32")

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 576" width="820" height="576">
+<title>W13 nominal ROM footprints and SRAM origins</title>
+<rect width="820" height="576" fill="#f6f7f4"/>
+<g font-family="Arial, sans-serif" fill="#182c37">
+<text x="40" y="41" font-size="24" font-weight="bold">Same wrapper, different memory grids</text>
+<text x="40" y="67" font-size="15">2,920 × 3,520 µm   ·   Teal blocks show ROM footprints. Orange dots mark SRAM origins.</text>
+<text x="45" y="111" font-size="19" font-weight="bold">Baseline and tiled</text>
+<g transform="translate(45 510) scale(.106 -.106)">
+<rect width="2920" height="3520" fill="#e1ebe9" stroke="#48616a" stroke-width="10"/>
+<rect x="149.96" y="70.72" width="220" height="295" fill="#126c72"/>
+<rect x="440.22" y="70.72" width="220" height="295" fill="#126c72"/>
+<rect x="730.02" y="70.72" width="220" height="295" fill="#126c72"/>
+<rect x="1019.82" y="70.72" width="220" height="295" fill="#126c72"/>
+<rect x="1310.08" y="70.72" width="220" height="295" fill="#126c72"/>
+<rect x="1599.88" y="70.72" width="220" height="295" fill="#126c72"/>
+<rect x="1890.14" y="70.72" width="220" height="295" fill="#126c72"/>
+<rect x="2179.94" y="70.72" width="220" height="295" fill="#126c72"/>
+<rect x="2470.2" y="70.72" width="220" height="295" fill="#126c72"/>
+<rect x="149.96" y="405.28" width="220" height="295" fill="#126c72"/>
+<rect x="440.22" y="405.28" width="220" height="295" fill="#126c72"/>
+<rect x="730.02" y="405.28" width="220" height="295" fill="#126c72"/>
+<rect x="1019.82" y="405.28" width="220" height="295" fill="#126c72"/>
+<rect x="1310.08" y="405.28" width="220" height="295" fill="#126c72"/>
+<rect x="1599.88" y="405.28" width="220" height="295" fill="#126c72"/>
+<rect x="1890.14" y="405.28" width="220" height="295" fill="#126c72"/>
+<rect x="2179.94" y="405.28" width="220" height="295" fill="#126c72"/>
+<rect x="2470.2" y="405.28" width="220" height="295" fill="#126c72"/>
+<rect x="149.96" y="739.84" width="220" height="295" fill="#126c72"/>
+<rect x="440.22" y="739.84" width="220" height="295" fill="#126c72"/>
+<rect x="730.02" y="739.84" width="220" height="295" fill="#126c72"/>
+<rect x="1019.82" y="739.84" width="220" height="295" fill="#126c72"/>
+<rect x="1310.08" y="739.84" width="220" height="295" fill="#126c72"/>
+<rect x="1599.88" y="739.84" width="220" height="295" fill="#126c72"/>
+<rect x="1890.14" y="739.84" width="220" height="295" fill="#126c72"/>
+<rect x="2179.94" y="739.84" width="220" height="295" fill="#126c72"/>
+<rect x="2470.2" y="739.84" width="220" height="295" fill="#126c72"/>
+<rect x="149.96" y="1074.4" width="220" height="295" fill="#126c72"/>
+<rect x="440.22" y="1074.4" width="220" height="295" fill="#126c72"/>
+<rect x="730.02" y="1074.4" width="220" height="295" fill="#126c72"/>
+<rect x="1019.82" y="1074.4" width="220" height="295" fill="#126c72"/>
+<rect x="1310.08" y="1074.4" width="220" height="295" fill="#126c72"/>
+<rect x="1599.88" y="1074.4" width="220" height="295" fill="#126c72"/>
+<rect x="1890.14" y="1074.4" width="220" height="295" fill="#126c72"/>
+<rect x="2179.94" y="1074.4" width="220" height="295" fill="#126c72"/>
+<rect x="2470.2" y="1074.4" width="220" height="295" fill="#126c72"/>
+<rect x="149.96" y="1408.96" width="220" height="295" fill="#126c72"/>
+<rect x="440.22" y="1408.96" width="220" height="295" fill="#126c72"/>
+<rect x="730.02" y="1408.96" width="220" height="295" fill="#126c72"/>
+<rect x="1019.82" y="1408.96" width="220" height="295" fill="#126c72"/>
+<rect x="1310.08" y="1408.96" width="220" height="295" fill="#126c72"/>
+<rect x="1599.88" y="1408.96" width="220" height="295" fill="#126c72"/>
+<rect x="1890.14" y="1408.96" width="220" height="295" fill="#126c72"/>
+<rect x="2179.94" y="1408.96" width="220" height="295" fill="#126c72"/>
+<rect x="2470.2" y="1408.96" width="220" height="295" fill="#126c72"/>
+<rect x="149.96" y="1746.24" width="220" height="295" fill="#126c72"/>
+<rect x="440.22" y="1746.24" width="220" height="295" fill="#126c72"/>
+<rect x="730.02" y="1746.24" width="220" height="295" fill="#126c72"/>
+<rect x="1019.82" y="1746.24" width="220" height="295" fill="#126c72"/>
+<rect x="1310.08" y="1746.24" width="220" height="295" fill="#126c72"/>
+<rect x="1599.88" y="1746.24" width="220" height="295" fill="#126c72"/>
+<rect x="1890.14" y="1746.24" width="220" height="295" fill="#126c72"/>
+<rect x="2179.94" y="1746.24" width="220" height="295" fill="#126c72"/>
+<rect x="2470.2" y="1746.24" width="220" height="295" fill="#126c72"/>
+<rect x="149.96" y="2080.8" width="220" height="295" fill="#126c72"/>
+<rect x="440.22" y="2080.8" width="220" height="295" fill="#126c72"/>
+<rect x="730.02" y="2080.8" width="220" height="295" fill="#126c72"/>
+<rect x="1019.82" y="2080.8" width="220" height="295" fill="#126c72"/>
+<rect x="1310.08" y="2080.8" width="220" height="295" fill="#126c72"/>
+<rect x="1599.88" y="2080.8" width="220" height="295" fill="#126c72"/>
+<rect x="1890.14" y="2080.8" width="220" height="295" fill="#126c72"/>
+<rect x="2179.94" y="2080.8" width="220" height="295" fill="#126c72"/>
+<rect x="2470.2" y="2080.8" width="220" height="295" fill="#126c72"/>
+<rect x="149.96" y="2415.36" width="220" height="295" fill="#126c72"/>
+<rect x="440.22" y="2415.36" width="220" height="295" fill="#126c72"/>
+<rect x="730.02" y="2415.36" width="220" height="295" fill="#126c72"/>
+<rect x="1019.82" y="2415.36" width="220" height="295" fill="#126c72"/>
+<rect x="1310.08" y="2415.36" width="220" height="295" fill="#126c72"/>
+<rect x="1599.88" y="2415.36" width="220" height="295" fill="#126c72"/>
+<rect x="1890.14" y="2415.36" width="220" height="295" fill="#126c72"/>
+<rect x="2179.94" y="2415.36" width="220" height="295" fill="#126c72"/>
+<rect x="2470.2" y="2415.36" width="220" height="295" fill="#126c72"/>
+<circle cx="200.1" cy="3100.8" r="40" fill="#da681b"/>
+<circle cx="1259.94" cy="3100.8" r="40" fill="#da681b"/>
+<circle cx="2319.78" cy="3100.8" r="40" fill="#da681b"/>
+</g>
+<text x="45" y="544" font-size="17">72 × 128 Kib ROM  ·  3 SRAMs</text>
+<text x="465" y="111" font-size="19" font-weight="bold">V2 interleaved</text>
+<g transform="translate(465 510) scale(.106 -.106)">
+<rect width="2920" height="3520" fill="#e1ebe9" stroke="#48616a" stroke-width="10"/>
+<rect x="179.86" y="261.12" width="240" height="464.8" fill="#126c72"/>
+<rect x="460.0" y="261.12" width="240" height="464.8" fill="#126c72"/>
+<rect x="740.14" y="261.12" width="240" height="464.8" fill="#126c72"/>
+<rect x="1019.82" y="261.12" width="240" height="464.8" fill="#126c72"/>
+<rect x="1299.96" y="261.12" width="240" height="464.8" fill="#126c72"/>
+<rect x="1580.1" y="261.12" width="240" height="464.8" fill="#126c72"/>
+<rect x="1859.78" y="261.12" width="240" height="464.8" fill="#126c72"/>
+<rect x="2139.92" y="261.12" width="240" height="464.8" fill="#126c72"/>
+<rect x="2420.06" y="261.12" width="240" height="464.8" fill="#126c72"/>
+<rect x="179.86" y="818.72" width="240" height="464.8" fill="#126c72"/>
+<rect x="460.0" y="818.72" width="240" height="464.8" fill="#126c72"/>
+<rect x="740.14" y="818.72" width="240" height="464.8" fill="#126c72"/>
+<rect x="1019.82" y="818.72" width="240" height="464.8" fill="#126c72"/>
+<rect x="1299.96" y="818.72" width="240" height="464.8" fill="#126c72"/>
+<rect x="1580.1" y="818.72" width="240" height="464.8" fill="#126c72"/>
+<rect x="1859.78" y="818.72" width="240" height="464.8" fill="#126c72"/>
+<rect x="2139.92" y="818.72" width="240" height="464.8" fill="#126c72"/>
+<rect x="2420.06" y="818.72" width="240" height="464.8" fill="#126c72"/>
+<rect x="179.86" y="1379.04" width="240" height="464.8" fill="#126c72"/>
+<rect x="460.0" y="1379.04" width="240" height="464.8" fill="#126c72"/>
+<rect x="740.14" y="1379.04" width="240" height="464.8" fill="#126c72"/>
+<rect x="1019.82" y="1379.04" width="240" height="464.8" fill="#126c72"/>
+<rect x="1299.96" y="1379.04" width="240" height="464.8" fill="#126c72"/>
+<rect x="1580.1" y="1379.04" width="240" height="464.8" fill="#126c72"/>
+<rect x="1859.78" y="1379.04" width="240" height="464.8" fill="#126c72"/>
+<rect x="2139.92" y="1379.04" width="240" height="464.8" fill="#126c72"/>
+<rect x="2420.06" y="1379.04" width="240" height="464.8" fill="#126c72"/>
+<rect x="179.86" y="1939.36" width="240" height="464.8" fill="#126c72"/>
+<rect x="460.0" y="1939.36" width="240" height="464.8" fill="#126c72"/>
+<rect x="740.14" y="1939.36" width="240" height="464.8" fill="#126c72"/>
+<rect x="1019.82" y="1939.36" width="240" height="464.8" fill="#126c72"/>
+<rect x="1299.96" y="1939.36" width="240" height="464.8" fill="#126c72"/>
+<rect x="1580.1" y="1939.36" width="240" height="464.8" fill="#126c72"/>
+<rect x="1859.78" y="1939.36" width="240" height="464.8" fill="#126c72"/>
+<rect x="2139.92" y="1939.36" width="240" height="464.8" fill="#126c72"/>
+<rect x="2420.06" y="1939.36" width="240" height="464.8" fill="#126c72"/>
+<circle cx="460.0" cy="2619.36" r="40" fill="#da681b"/>
+<circle cx="1299.96" cy="2619.36" r="40" fill="#da681b"/>
+<circle cx="2139.92" cy="2619.36" r="40" fill="#da681b"/>
+</g>
+<text x="465" y="544" font-size="17">36 × 256 Kib ROM  ·  3 SRAMs</text>
+</g></svg>

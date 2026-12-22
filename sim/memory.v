@@ -1,7 +1,7 @@
 `default_nettype none
 
 // Portable simulation fixtures. The normal control run reads zeros.
-// A separate fabric test uses unique tags to expose mux and address errors.
+// W13_TAGS exposes mux errors. W13_MATRIX_TEST loads striped weight images.
 module w13_rom #(
     parameter integer WIDTH = 12,
     parameter integer BANK = 0
@@ -10,7 +10,11 @@ module w13_rom #(
     input wire [WIDTH-1:0] addr,
     output wire [31:0] dout
 );
-`ifdef W13_TAGS
+`ifdef W13_MATRIX_TEST
+    reg [31:0] mem [0:(1 << WIDTH)-1];
+    initial $readmemh($sformatf("rom%0d_%0d.hex", WIDTH, BANK), mem);
+    wire [31:0] word = mem[addr];
+`elsif W13_TAGS
     wire [31:0] word = {8'ha5, BANK[7:0], {(16-WIDTH){1'b0}}, addr};
 `else
     wire [31:0] word = 0;

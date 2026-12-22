@@ -7,3 +7,5 @@ obj_dir/
 *.lef
 *.lib
 .DS_Store
+
+.venv/

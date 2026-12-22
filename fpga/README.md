@@ -2,7 +2,7 @@
 
 **One layer of TinyStories ran as clocked digital logic on a Mac.** Verilator compiled the Verilog into a local executable. A Python program ran the remainder of the model. No board was attached, and no bitstream or AWS FPGA image was used.
 
-This directory contains RTL, drivers, local tests and a [recorded story replay](evidence/replay.html). The [example transcript](evidence/seed-92817.txt) comes from running the synthetic checks below. The other logs cover the trained run. The trained weights, tokenizer, vendor files and hardware images are excluded. The synthetic tests reproduce the interface checks and cannot generate the recorded text.
+This directory contains RTL, drivers, local tests and a [recorded story replay](evidence/replay.html). The [example transcript](evidence/seed-92817.txt) comes from running the synthetic checks below. The other logs cover the trained run. Run `bash simulate.sh story` or `bash simulate.sh uart-story` from the repository root for the trained model. [Weights and tokenizer](../weights/w13/) are included. Vendor files and board images are external.
 
 ## Follow a token
 
@@ -62,18 +62,17 @@ python3 -B sim/synthetic.py --sim arty/build/obj_ocl/Vvocab_ocl --seed 13 --step
 
 [The runner](sim/synthetic.py) creates fresh tensors with W13 dimensions, exports their ROMs to a temporary directory and starts at token ID zero. The [integer model](model/w13_int_ref.py) updates the state through all eight passes. The host feeds each sampled ID back into the model. Four steps check 16,384 scores. Random parameters produce IDs without meaningful text.
 
-## How the recorded story was made
+## Generate text with the released model
 
-The trained run used a separate fresh checkout with NumPy, PyTorch and tokenizers. To reproduce it with authorized local data, set `W13_MODEL_ROOT` to a directory with `models/w13_L1x3_headB.pt`, `data_raw/tokenizer.json` and `bos_logits_q11.i32` (an independent 4,096-score start vector). Use a trusted checkpoint. Keep generated ROMs, archives and bitstreams private. The exporter refuses to overwrite fixtures.
+After installing [the story dependencies](../requirements.txt), run from the repository root. These commands build in fresh temporary directories and leave any local board project alone.
 
 ```sh
-python3 -B arty/export.py
-bash arty/check_uart.sh
-cd arty/build
-W13_UART_STATS=1 python3 -B ../../sim/record_story.py --sim obj_dir/Varty_top --out story.json 2>uart.log
+bash simulate.sh story
+bash simulate.sh uart-story
+bash simulate.sh story --prompt "One morning a robot opened a box." --tokens 32 --seed 9
 ```
 
-[The story recorder](sim/record_story.py) compares every score before sampling. The [decision file](evidence/story.json) contains eight candidates per decision and a digest of the full stream. This record can verify which candidates were sampled. Recomputing all the trained scores requires the original weights.
+The [exporter](arty/export.py) builds the two FPGA ROMs and checks the first vector against archived scores. [The story recorder](sim/record_story.py) verifies every score before sampling. The [decision file](evidence/story.json) contains eight candidates per decision and a digest of the full stream. The default tests compare the regenerated decisions, score digest and output with this record. To retain trained ROMs for board work, run `python3 -B arty/export.py` inside `fpga/` with an unused build directory.
 
 ## Hardware order
 

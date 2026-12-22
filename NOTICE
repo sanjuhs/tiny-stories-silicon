@@ -1,0 +1,9 @@
+TinyStories Silicon
+Copyright Sanjay Prasad H S
+
+The Apache License 2.0 covers my original code, trained model parameters, tokenizer,
+and generated research artifacts in this release. External data, libraries,
+tools and third-party IP retain their own terms. See SOURCES.md.
+
+ChipFoundry and its licensors retain their rights to their memory IP.
+The CF_SRAM_1024x32 physical views are referenced upstream and excluded here.

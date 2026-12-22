@@ -16,17 +16,35 @@ flowchart LR
     D -->|"next token"| A
 ```
 
-## Run a simulation
+## Reproduce the story from a fresh clone
 
-The quick check needs Python 3.10+, Bash, Icarus Verilog, Verilator 5 with timing support, Make and a C++20 compiler. It works offline in a clean source archive. No model download is required.
+The [trained weights and tokenizer](weights/w13/), [training recipe](training/), [integer model](fpga/model/w13_int_ref.py) and [RTL](rtl/) are here. For the story use Python 3.12, Bash, Verilator 5, Make and a C++ compiler. Install Icarus Verilog, Tcl (`tclsh`) and Yosys for the full suite. The hardware tests ran with Verilator 5.050 and a C++20 toolchain.
 
 ```sh
-bash simulate.sh
+git clone https://github.com/sanjuhs/tiny-stories-silicon.git
+cd tiny-stories-silicon
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+bash simulate.sh story
 ```
 
-Change the inputs with `SEED=42 bash simulate.sh`. The script builds in a temporary directory, checks every score over UART and AXI4-Lite, changes a weight, checks the predicted difference and restores the original result. With Yosys installed, **`bash simulate.sh all`** also runs W13 and W14 controller tests, equivalence checks, SPI, I²C and a separate DDR3L memory diagnostic.
+Look for `PASS 188 requests / 770048 scores, EOS=True`. The test rebuilds all 72 ROM banks, checks the output of every vocabulary row, samples from the RTL scores and compares every decision and the story to the archive. To change the input, run `bash simulate.sh story --prompt "One day a bird found a key." --tokens 40`. With custom inputs the reference still checks every score.
 
-The [FPGA guide](fpga/README.md) includes a runnable multi-token feedback loop with synthetic parameters. The trained checkpoint and tokenizer are excluded. The replay shows recorded results, and its speed is chosen for reading.
+## Choose a hardware experiment
+
+| Command from the root | What it proves |
+|---|---|
+| `bash simulate.sh uart-story` | Generates the same story through the simulated Arty RX and TX pins. Slower than the default AXI4-Lite path. |
+| `bash simulate.sh fabrics` | Drives [all 17 trained matrices](sim/FABRICS.md) through the baseline, tiled and V2 datapaths. Compares 8,704 rows per design. Requires Python and Icarus only. |
+| `bash check_w13.sh` | Exercises the [three controllers](W13.md) with zero ROM, including reset, bank selection and Wishbone. |
+| `bash simulate.sh w14` | Runs the separate [W14 trained core](w14/) from reset through 17 bytes of text. The RTL handles recurrence, sampling and feedback. |
+| `bash simulate.sh quick` | Tests UART and AXI4-Lite with synthetic data, then changes a weight and checks the predicted effect. |
+| `bash simulate.sh all` | Runs the quick tests, arithmetic equivalence, controllers, trained matrices, W14 units and first token, SPI, I²C, DDR3L client, and the trained AXI4-Lite story. Run the full UART story separately. |
+
+**Where end-to-end reproduction stops.** The W13 story runs from text to text with a host. The three ASIC controllers use synthetic activations and implement only part of the projection schedule. Their trained matrix checks supply addresses and vectors from a testbench. A complete autonomous W13 ASIC run would still need the full recurrent datapath and an integrated memory schedule. W14 is the design to study for autonomous inference.
+
+The [FPGA guide](fpga/) separates the simulated interfaces from physical board bring-up. The [physical design study](physical/) compares all three W13 floorplans. V2 reduced routed wire length by 35.63% relative to baseline. Every design still missed setup in at least two of nine timing corners at 10 MHz.
 
 ## Where to read the RTL
 
@@ -36,7 +54,7 @@ The [FPGA guide](fpga/README.md) includes a runnable multi-token feedback loop w
 | How does a small MAC describe parallel hardware? | [Eight lanes](rtl/w13_mac_engine.v) → [signed dot product](rtl/w13_dot.vh) and [vector unit](rtl/w13_vector_wkv.v) | Equivalence with the initial public RTL, 20,000 compared cycles and 1,024 scaled arithmetic checks |
 | Which block actually scored the Chip story? | [W13 integer host](fpga/model/w13_int_ref.py) → [UART and packet parser](fpga/arty/story_packet.v) → [vocabulary head](fpga/arty/vocab_head.v) | All 770,048 returned scores matched the software reference in each recorded story run |
 | Where are the other interfaces? | [SPI](fpga/arty/spi.md), [I²C](fpga/arty/i2c.md), [DDR3L](fpga/ddr3/), [F2 custom logic](fpga/f2/) | Pin-level simulations, a behavioral memory test and local register transactions. Hardware remains unverified. |
-| Where is the larger autonomous design? | [W14 core](w14/rtl/w14_caravel_core.sv), [RTL](w14/rtl/) and [test guide](w14/) | A separate revision with synthetic tests and external memory ports. W14 did not generate the Chip example. |
+| Where is the larger autonomous design? | [W14 core](w14/rtl/w14_caravel_core.sv), [RTL](w14/rtl/) and [test guide](w14/) | Six first-step attention residuals, 4,096 calibrated scores and the text prefix `Once upon a time,` match the W14 software run. |
 
 A small source file can describe many gates. The W13 ASIC MAC generates eight lanes, each operating on eight INT4 weights or four INT8 weights. That describes **64 INT4 products** per enabled input across the lanes. The FPGA demonstration uses a separate sequential engine to reduce resource use. See the [hardware map](rtl/README.md) for pipeline timing.
 
@@ -101,6 +119,8 @@ For new training runs, use a CUDA environment with PyTorch 2.x, NumPy, datasets,
 
 For the placement study, install Yosys and OpenROAD on PATH with SKY130A at `/foss/pdks/sky130A`, then run `python3 custom/verify_floorplan_sky130.py /tmp/story-layout`.
 
-## Release scope
+## Research history and license
 
-This research snapshot includes training code, selected measurements, generated samples, layout scripts and RTL components. It excludes checkpoints, datasets, vendor memory libraries, process files and the full integration environment. See [sources and rights](SOURCES.md).
+[Chip Design](https://github.com/sanjuhs/chip-design) collects the experiments behind the storyteller, including unsuccessful candidates and their measurements. This repository is the runnable W13 release and the later W14 hardware study.
+
+Original code, W13 weights and released model images are available under [Apache 2.0](LICENSE). Training text, process files and vendor memory views remain upstream. See [sources and rights](SOURCES.md).

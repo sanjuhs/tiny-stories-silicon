@@ -1,0 +1,4 @@
+design,rom_count,sram_count,yosys_area_um2,openroad_area_um2,utilization_pct,wire_um,met1_um,met2_um,met3_um,met4_um,met5_um,vias,route_drc,antenna_nets,antenna_pins,activity_converged,power_estimate_mw
+baseline,72,3,154460.640000,5281595,54,2592102,1028009,1110712,289823,163557,0,194164,0,61,61,no,8.26
+tiled,72,3,154172.864000,5281084,54,2631758,1059801,1124665,290987,156304,0,194489,1,65,69,no,8.62
+v2,36,3,154994.902400,4505523,46,1668478,773320,646005,217437,31714,0,177673,0,14,14,no,7.57

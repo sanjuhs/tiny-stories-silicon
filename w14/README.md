@@ -1,6 +1,19 @@
 # W14 story inference core
 
-Start at [w14_caravel_core.sv](rtl/w14_caravel_core.sv). The top connects the Wishbone interface, controller, six sequential attention and recurrent passes, feed-forward layers, vocabulary head, sampler and text output. This review copy lets you trace that hierarchy, exercise the real top through initialization and test the arithmetic with synthetic inputs. It cannot generate a trained story without the missing model, calibration and vocabulary data.
+Start at [w14_caravel_core.sv](rtl/w14_caravel_core.sv). This is a separate six-pass, 256-channel experiment. It boots from a trained ROM image and runs the embedding, recurrent attention, feed-forward layers, head, sampler and text renderer in RTL. The C++ bench models ROM reads, drives Wishbone and checks outputs. It supplies no predicted tokens or feature vectors.
+
+## Reproduce the trained prefix
+
+From the repository root run `bash simulate.sh w14`. Use `bash simulate.sh w14 4` for just the first token. The script verifies [the fixtures](fixtures/w14-1024/SHA256SUMS), compiles the design, clears state and starts from token zero.
+
+```text
+RTL bytes: Once upon a time,
+PASS 17 output bytes matched the archived software story
+```
+
+For the first token, [the bench](tests/replay.cpp) compares six 256-channel residual vectors and all 4,096 calibrated scores to the saved software reference. The final byte of `Once` arrived after **2,743,532 simulated clocks** from cold start. Subsequent checks compare rendered bytes with [the saved software prefix](fixtures/w14-1024/software-seed-1.txt). We checked 17 bytes in this release. Longer outputs, later internal scores and end-of-story behavior remain unverified.
+
+The [step-1,024 fixtures](fixtures/w14-1024/) contain a packed 99-bank memory image called `physical.bin`, intermediate vectors, output scores and software text. Here “physical” refers to bank order. The file contains model data. [The behavioral SRAM wrapper](rtl/w14_caravel_core_sram_fixture.sv) supplies seven banks without a PDK.
 
 ## Run the tests
 
@@ -28,12 +41,10 @@ verilator --lint-only --assert --top-module w14_caravel_core rtl/*.sv
 2. The [datapath](rtl/w14_caravel_datapath.sv) shares memory and arithmetic resources with the [attention pass](rtl/w14_attention_pass.sv). The [packed-row reader](rtl/w14_wkv_old_packed_rows.sv) restores quantized recurrent state.
 3. The [FFN and head datapath](rtl/w14_ffn_head_datapath.sv) uses a [shared projection](rtl/w14_int8_shared_projection.sv) for the 256 → 128 → 4,096 head. Its [accumulator](rtl/w14_int8_head_dot.sv) accepts 16 INT8 products per beat for the rank projection. The default integrated design can also take 16 extra INT4 weights per vocabulary beat. The standalone dot-product test exercises the unpaired path. A [top-eight sampler](rtl/w8_top8_sampler.sv) selects a token and the [text renderer](rtl/token_text.sv) produces output bytes.
 
-The external memory interfaces expose 99 ROM banks of 4,096 × 32 bits each and a 13-bit word address with a 32-bit write mask for state and scratch SRAM. The original design allocated seven 1,024 × 32 SRAM banks. The memory macros, their contents, the physical layout and board adapters are outside this directory.
+The external memory interfaces expose 99 ROM banks of 4,096 × 32 bits each and a 13-bit word address with a 32-bit write mask for state and scratch SRAM. The original design allocated seven 1,024 × 32 SRAM banks. The tests use portable memories. Vendor macro files, the physical layout and board adapters are outside this directory.
 
-## Source and limits of the evidence
+## Which results belong to which build?
 
-This directory contains 112 SystemVerilog files from the saved W14 design. Files with a `w8_` prefix are earlier blocks reused in the live hierarchy. Of the 112 files, 110 retain the original source bytes. The [FFN map](rtl/w14_frozen_ffn_map.sv) retains six address descriptors with an updated comment. The [calibration table](rtl/w14_frozen_q2_table.sv) replaces the learned per-token values with identity calibration for every token (Q16 gain 65,536 and zero bias). The [trit decoder](rtl/trit_decode.sv) implements the arithmetic mapping from 243 packed codes to five ternary digits. The top-level smoke test and test runner were added for this release.
+This directory includes 114 SystemVerilog files, including earlier `w8_` blocks reused in W14. The [calibration table](rtl/w14_frozen_q2_table.sv) supplies the trained per-token gains and biases. The [FFN map](rtl/w14_frozen_ffn_map.sv) describes the six passes. The [trit decoder](rtl/trit_decode.sv) restores five ternary digits per packed code.
 
-The [archived W14 replay and placement results](https://sanjayprasadhs.com/research/w14-replay-and-placement.txt) concern a **separate trained build** with the step-1,024 checkpoint and behavioral memories. On the beginning-of-sequence input, that simulation matched six post-attention residuals and all 4,096 logits against software. It emitted `Once` in 4,640,400 clocks from cold start through the last byte. The first three warm intervals averaged 4,628,100 clocks. Placement exceeded the available logic area. There was no routed timing result or measured board throughput for that build.
-
-The saved RTL evolved after the archived run. The tests above establish initialization and selected arithmetic behavior for this copy only. The archived logits, sampled text and cycle counts require the trained build. The earlier 3.44-million-parameter software story demo, the 62-ROM floorplan and the W13 FPGA work are separate experiments.
+The [archived replay and placement results](https://sanjayprasadhs.com/research/w14-replay-and-placement.txt) used an earlier RTL revision with the same checkpoint step. That version emitted `Once` in 4,640,400 clocks. The current simulation uses the later saved RTL and its cycle count is reported above. Earlier placement exceeded the available logic area. Neither clock count establishes a routed frequency or measured board speed.

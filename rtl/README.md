@@ -1,5 +1,7 @@
 # W13 hardware map
 
+The W13 ASIC RTL lives here. The [FPGA RTL](../fpga/arty/), [AXI4-Lite wrapper](../fpga/f2/vocab_ocl.v), [autonomous W14 core and its submodules](../w14/rtl/) and [simulation memories](../sim/memory.v) have separate build targets. [Run the trained matrix test](../sim/FABRICS.md) to exercise all three W13 datapaths. [Compare the floorplans](../physical/) to see the corresponding area and timing trade-offs.
+
 Start with [the shared controller](w13_inference_core.vh). The three implementations share a Wishbone register interface and a control schedule. Each build selects one memory fabric. The MAC and vector blocks below are two parts of that design.
 
 | Follow the signal | Files |

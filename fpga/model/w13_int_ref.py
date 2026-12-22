@@ -1,4 +1,4 @@
-"""Integer reference used for the W13 split inference demo.
+"""Integer reference for W13. The default weights live in weights/w13.
 
 Pass a NumPy state dictionary for synthetic tests or set W13_MODEL_ROOT
 to a local directory containing the matching model and tokenizer.
@@ -13,9 +13,11 @@ from typing import Dict, List, Tuple
 import numpy as np
 
 OUT_DIR   = Path(__file__).resolve().parent
-DEFAULT_ROOT = OUT_DIR / "local"
+DEFAULT_ROOT = OUT_DIR.parents[1] / "weights/w13"
 MODEL_ROOT = Path(os.environ.get("W13_MODEL_ROOT", DEFAULT_ROOT)).expanduser()
-CKPT_PATH = MODEL_ROOT / "models/w13_L1x3_headB.pt"
+CKPT_PATH = MODEL_ROOT / "model.npz"
+if not CKPT_PATH.is_file() and "W13_MODEL_ROOT" in os.environ:
+    CKPT_PATH = MODEL_ROOT / "models/w13_L1x3_headB.pt"
 TOK_PATH  = MODEL_ROOT / "data_raw/tokenizer.json"
 
 D, HEAD, N_HEADS, F, RANK, VOCAB, PASSES = 320, 16, 20, 1280, 128, 4096, 8
@@ -127,9 +129,13 @@ class W13IntegerChipModel:
         if sd is None:
             if not ckpt_path.is_file():
                 raise FileNotFoundError("Set W13_MODEL_ROOT for a trained run or use sim/synthetic.py")
-            import torch
-            ck = torch.load(ckpt_path, map_location="cpu", weights_only=True)
-            sd = {k: v.detach().cpu().float().numpy() for k, v in ck["state"].items()}
+            if ckpt_path.suffix == ".npz":
+                with np.load(ckpt_path, allow_pickle=False) as archive:
+                    sd = dict(archive)
+            else:
+                import torch
+                ck = torch.load(ckpt_path, map_location="cpu", weights_only=True)
+                sd = {k: v.detach().cpu().float().numpy() for k, v in ck["state"].items()}
         self.luts = build_luts()
 
         # Quantize 14 block INT4 matrices -> (q4 int8[-7..7], scale_m uint16, mat_sh int)
