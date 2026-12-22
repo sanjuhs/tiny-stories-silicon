@@ -31,6 +31,16 @@ bash simulate.sh story
 
 Look for `PASS 188 requests / 770048 scores, EOS=True`. The test rebuilds all 72 ROM banks, checks the output of every vocabulary row, samples from the RTL scores and compares every decision and the story to the archive. To change the input, run `bash simulate.sh story --prompt "One day a bird found a key." --tokens 40`. With custom inputs the reference still checks every score.
 
+## Run the story through baseline, tiled and V2 RTL
+
+```sh
+bash simulate.sh tiled-story
+```
+
+This version sends **all 17 learned weight matrices** through three ROM and MAC designs in parallel. Each computed 7,333,504 row results across 21,244 matrix calls and reproduced the Chip story. The [live testbench](sim/live_fabrics.sv) stops on disagreement. [The host](sim/tiled_story.py) checks the sums against NumPy and feeds the RTL results forward through all eight passes.
+
+One detail matters for replication. The story uses FP32 scales when quantizing the weights. The historical 72-bank exporter rounds many of those scales to FP16 first. That changes 3,720 of 1,957,888 stored coefficients by one unit. Both versions are checked separately in [the test guide](sim/FABRICS.md).
+
 ## Choose a hardware experiment
 
 | Command from the root | What it proves |
@@ -40,9 +50,9 @@ Look for `PASS 188 requests / 770048 scores, EOS=True`. The test rebuilds all 72
 | `bash check_w13.sh` | Exercises the [three controllers](W13.md) with zero ROM, including reset, bank selection and Wishbone. |
 | `bash simulate.sh w14` | Runs the separate [W14 trained core](w14/) from reset through 17 bytes of text. The RTL handles recurrence, sampling and feedback. |
 | `bash simulate.sh quick` | Tests UART and AXI4-Lite with synthetic data, then changes a weight and checks the predicted effect. |
-| `bash simulate.sh all` | Runs the quick tests, arithmetic equivalence, controllers, trained matrices, W14 units and first token, SPI, I²C, DDR3L client, and the trained AXI4-Lite story. Run the full UART story separately. |
+| `bash simulate.sh all` | Runs the quick tests, arithmetic equivalence, controllers, trained matrices, W14 units and first token, SPI, I²C, DDR3L client, the trained AXI4-Lite story and the three-fabric story. Run the full UART story and 17-byte W14 test separately. |
 
-**Where end-to-end reproduction stops.** The W13 story runs from text to text with a host. The three ASIC controllers use synthetic activations and implement only part of the projection schedule. Their trained matrix checks supply addresses and vectors from a testbench. A complete autonomous W13 ASIC run would still need the full recurrent datapath and an integrated memory schedule. W14 is the design to study for autonomous inference.
+**Where end-to-end reproduction stops.** Both W13 runs generate text with a host. In the tiled run the host schedules memory traffic, scales sums, updates recurrent state and samples tokens. The three ASIC controllers use synthetic activations and implement only part of the projection schedule. Their trained matrix checks supply addresses and vectors from a testbench. A complete autonomous W13 ASIC run would still need the full recurrent datapath and an integrated memory schedule. W14 is the design to study for autonomous inference.
 
 The [FPGA guide](fpga/) separates the simulated interfaces from physical board bring-up. The [physical design study](physical/) compares all three W13 floorplans. V2 reduced routed wire length by 35.63% relative to baseline. Every design still missed setup in at least two of nine timing corners at 10 MHz.
 

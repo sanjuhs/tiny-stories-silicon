@@ -12,40 +12,39 @@ import host
 from tokenizers import Tokenizer
 
 
-def record(args):
+def generate(args, model, project):
     tokenizer = Tokenizer.from_file(str(host.TOK_PATH))
-    model = host.W13IntegerChipModel()
+    reference = host.W13IntegerChipModel()
     saved = np.fromfile(host.MODEL_ROOT / 'bos_logits_q11.i32', dtype='<i4')
     state, rng = model.init_state(), np.random.default_rng(args.seed)
     prompt = tokenizer.encode(args.prompt, add_special_tokens=False).ids
     scores_hash, decisions, output = sha256(), [], []
     tid, count = 0, 0
-    with host.link(args) as stream:
-        while len(output) < args.tokens:
-            x, shift, _ = model.step_features(tid, state)
-            scores = host.project(stream, x, shift)
-            host.compare(f"Request {count}", scores, model.score_features(x, shift))
-            if count == 0:
-                host.compare("Saved starting scores", scores, saved)
-            scores_hash.update(scores.tobytes())
-            count += 1
-            if count <= len(prompt):
-                tid = prompt[count - 1]
-                continue
-            tid = host.sample(scores, rng)
-            top = np.argsort(scores)[-8:][::-1]
-            probs = np.exp((scores[top].astype(float) - scores.max()) / host.ONE / 0.85)
-            probs /= probs.sum()
-            def label(i):
-                return tokenizer.decode([int(i)]) if i else '<end>'
-            decisions.append(dict(request=count, chosen=tid, text=label(tid), shift=shift,
-                                  top=[[int(i), label(i), int(scores[i]), round(float(p), 7)]
-                                       for i, p in zip(top, probs)]))
-            if tid == 0:
-                break
-            output.append(tid)
-            if len(output) % 32 == 0:
-                print(f"Verified {count} requests, {len(output)} generated tokens", flush=True)
+    while len(output) < args.tokens:
+        x, shift, _ = model.step_features(tid, state)
+        scores = project(x, shift)
+        host.compare(f"Request {count}", scores, reference.score_features(x, shift))
+        if count == 0:
+            host.compare("Saved starting scores", scores, saved)
+        scores_hash.update(scores.tobytes())
+        count += 1
+        if count <= len(prompt):
+            tid = prompt[count - 1]
+            continue
+        tid = host.sample(scores, rng)
+        top = np.argsort(scores)[-8:][::-1]
+        probs = np.exp((scores[top].astype(float) - scores.max()) / host.ONE / 0.85)
+        probs /= probs.sum()
+        def label(i):
+            return tokenizer.decode([int(i)]) if i else '<end>'
+        decisions.append(dict(request=count, chosen=tid, text=label(tid), shift=shift,
+                              top=[[int(i), label(i), int(scores[i]), round(float(p), 7)]
+                                   for i, p in zip(top, probs)]))
+        if tid == 0:
+            break
+        output.append(tid)
+        if len(output) % 32 == 0:
+            print(f"Verified {count} requests, {len(output)} generated tokens", flush=True)
     result = dict(seed=args.seed, prompt=args.prompt, prompt_tokens=len(prompt),
                   story=tokenizer.decode(prompt + output), tokens=len(output), eos=tid == 0,
                   requests=count, compared=count*host.VOCAB, score_sha256=scores_hash.hexdigest(),
@@ -55,8 +54,8 @@ def record(args):
     print(result["story"])
 
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
+def arguments(description):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument('--sim', required=True, type=Path)
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--prompt', default='Once upon a time, there was a little robot named Chip.')
@@ -66,4 +65,11 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.tokens < 1:
         parser.error('--tokens must be positive')
-    record(args)
+    return args
+
+
+if __name__ == '__main__':
+    args = arguments(__doc__)
+    model = host.W13IntegerChipModel()
+    with host.link(args) as stream:
+        generate(args, model, lambda x, shift: host.project(stream, x, shift))

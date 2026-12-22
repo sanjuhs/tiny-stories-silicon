@@ -7,8 +7,8 @@ if (( $# )); then shift; fi
 case "$mode" in
   w14) exec bash w14/replay.sh "$@" ;;
   fabrics) exec python3 -B sim/check_fabrics.py "$@" ;;
-  quick|all|story|uart-story) ;;
-  *) echo "Usage: bash simulate.sh [quick|all|fabrics|story|uart-story|w14]" >&2; exit 2 ;;
+  quick|all|story|tiled-story|uart-story) ;;
+  *) echo "Usage: bash simulate.sh [quick|all|fabrics|story|tiled-story|uart-story|w14]" >&2; exit 2 ;;
 esac
 root="$PWD"
 work=$(mktemp -d "${TMPDIR:-/tmp}/story-lab.XXXXXXXX")
@@ -17,21 +17,30 @@ mkdir -p "$work/arty" "$work/f2"
 cp fpga/arty/*.{v,sv,cpp,py,sh} "$work/arty/"
 cp fpga/f2/*.{v,cpp,sh} "$work/f2/"
 python3 -B check.py
-if [[ $mode == story || $mode == uart-story ]]; then
+if [[ $mode == story || $mode == tiled-story || $mode == uart-story ]]; then
     # Import the reference next to the original scripts, put only generated
     # ROMs and simulators under the temporary working directory.
     export W13_MODEL_ROOT="$root/weights/w13"
     python3 -B sim/pack_w13.py "$work/banks"
-    python3 -B fpga/arty/export.py --out "$work/arty/build"
-    if [[ $mode == uart-story ]]; then
-        bash "$work/arty/check_uart.sh"
-        exe=obj_dir/Varty_top
+    recorder="$root/fpga/sim/record_story.py"
+    if [[ $mode == tiled-story ]]; then
+        recorder="$root/sim/tiled_story.py"
+        bash sim/build_fabrics.sh "$work/live" >"$work/build.log" 2>&1 \
+            || { tail -40 "$work/build.log" >&2; exit 1; }
+        cd "$work/live"
+        exe=./Vlive_fabrics
     else
-        bash "$work/f2/check_ocl.sh"
-        exe=obj_ocl/Vvocab_ocl
+        python3 -B fpga/arty/export.py --out "$work/arty/build"
+        if [[ $mode == uart-story ]]; then
+            bash "$work/arty/check_uart.sh"
+            exe=obj_dir/Varty_top
+        else
+            bash "$work/f2/check_ocl.sh"
+            exe=obj_ocl/Vvocab_ocl
+        fi
+        cd "$work/arty/build"
     fi
-    cd "$work/arty/build"
-    if ! python3 -Bu "$root/fpga/sim/record_story.py" --sim "$exe" --out run.json "$@" 2>"$work/driver.log"; then
+    if ! python3 -Bu "$recorder" --sim "$exe" --out run.json "$@" 2>"$work/driver.log"; then
         tail -20 "$work/driver.log" >&2
         exit 1
     fi
@@ -62,4 +71,5 @@ if [[ $mode == all ]]; then
     bash fpga/ddr3/check.sh
     bash w14/replay.sh 4
     bash simulate.sh story
+    bash simulate.sh tiled-story
 fi

@@ -174,11 +174,15 @@ class W13IntegerChipModel:
                 q8 = np.clip(np.round(v / max(sf, 1e-12)), -127, 127).astype(np.float32) * sf
                 self.side[k] = sat32(np.round(q8 * ONE))
 
+    def dot(self, name: str, weights: np.ndarray, vector: np.ndarray) -> np.ndarray:
+        """Override this one operation to drive the three ASIC fabrics."""
+        return (weights @ vector).astype(np.int64)
+
     def matvec_int4(self, name: str, x_q11: np.ndarray, gain_q11: np.ndarray | None = None) -> np.ndarray:
         q, sm, msh = self.blk[name]
         xi8, ash = quant_act_pow2(x_q11)
         # Integer dot product (exact Verilog 64-MAC sum)
-        acc = (q @ xi8).astype(np.int64)
+        acc = self.dot(name, q, xi8)
         # Convert to Q20.11: acc * sm * 2^(ash - msh)
         # Note: x_q11 ~= xi8 * 2^ash, so acc is already in Q20.11 shifted by -ash!
         # True Q20.11 output = (acc * sm) >> (msh - ash)
@@ -212,7 +216,7 @@ class W13IntegerChipModel:
         # x = e_q11 @ W_ep  (128,) @ (128, 320) -> scale per row of ep (dim 128)
         # Multiply each row r of ep_q by (e_q11[r] * ep_sm[r] >> ep_msh)
         e_scaled = rshift_round(e_q11.astype(np.int64) * ep_sm.astype(np.int64), ep_msh)
-        x = sat32(e_scaled @ ep_q.astype(np.int64))
+        x = sat32(self.dot("emb_proj", ep_q.T, e_scaled))
         x = int_layernorm(x, self.side["ln0.weight"], self.side["ln0.bias"])
 
         v_first = np.zeros(D, dtype=np.int32)
@@ -302,7 +306,7 @@ class W13IntegerChipModel:
         x_out = int_layernorm(x, self.side["ln_out.weight"], self.side["ln_out.bias"])
         op_q, op_sm, op_msh = self.out_proj
         xo_i8, xo_sh = quant_act_pow2(x_out)
-        hr_acc = (op_q @ xo_i8).astype(np.int64)
+        hr_acc = self.dot("out_proj", op_q, xo_i8)
         sh_op = op_msh - xo_sh
         h_rank = sat32(rshift_round(hr_acc * op_sm.astype(np.int64), sh_op) if sh_op >= 0 else (hr_acc * op_sm.astype(np.int64)) << (-sh_op))
 
@@ -311,6 +315,6 @@ class W13IntegerChipModel:
 
     def score_features(self, hr_i8: np.ndarray, sh_l: int) -> np.ndarray:
         """Reference for the 4096 by 128 signed INT4 vocabulary projection."""
-        l_acc = (self.emb_q @ hr_i8).astype(np.int64)
+        l_acc = self.dot("emb", self.emb_q, hr_i8)
         logits_q11 = rshift_round(l_acc * self.emb_sm.astype(np.int64), sh_l) if sh_l >= 0 else (l_acc * self.emb_sm.astype(np.int64)) << (-sh_l)
         return logits_q11.astype(np.int32)
