@@ -47,7 +47,30 @@ def check_floorplan():
     print("68 memory rectangles within die, no overlap")
 
 
+def check_story():
+    """Check consistency of the saved trace. The full score stream needs the weights."""
+    folder = ROOT / "fpga" / "evidence"
+    story = json.loads((folder / "story.json").read_text())
+    rows = story["decisions"]
+    if (story["requests"], story["tokens"], story["prompt_tokens"], story["compared"]) != (188, 173, 14, 188 * 4096):
+        raise ValueError("Unexpected W13 run length")
+    if len(rows) != 174 or not story["eos"] or rows[-1]["chosen"] != 0:
+        raise ValueError("Missing W13 end marker")
+    for count, row in enumerate(rows, story["prompt_tokens"] + 1):
+        candidates = {i: label for i, label, _, _ in row["top"]}
+        if len(candidates) != 8 or row["request"] != count or candidates.get(row["chosen"]) != row["text"]:
+            raise ValueError(f"Invalid recorded decision {count}")
+    if story["prompt"] + "".join(r["text"] for r in rows[:-1]) != story["story"]:
+        raise ValueError("Sampled text differs from the saved continuation")
+    uart = (folder / "uart-retest.log").read_text().splitlines()
+    hdk = (folder / "hdk-cycles.log").read_text().splitlines()
+    if uart.count("UART 16519005") != 188 or sum("cycles=2171718 " in s for s in hdk) != 188:
+        raise ValueError("Unexpected number of logged requests")
+    print("W13 archive agrees across the story, 174 sampling decisions and both 188-request logs")
+
+
 if __name__ == "__main__":
+    check_story()
     check_budget()
     check_score("gqa7L_d256_swiglu640_3bit_g64")
     check_score("yoco7L_ctx512_d256_swiglu640_3bit_g64")

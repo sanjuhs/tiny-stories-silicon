@@ -1,7 +1,18 @@
-# W13 arithmetic review
+# W13 hardware map
 
-These are two standalone building blocks. There is no top-level inference
-engine, FPGA pin assignment or vendor memory library in this directory.
+Start with [the shared controller](w13_inference_core.vh). The three implementations share a Wishbone register interface and a control schedule. Each build selects one memory fabric. The MAC and vector blocks below are two parts of that design.
+
+| Follow the signal | Files |
+|---|---|
+| Configuration, reset and host access | [Wrapper](user_project_wrapper.v) → [controller](w13_inference_core.vh) → [SRAM bridge](w13_sram_bridge.v) |
+| Baseline | [ROM fabric](baseline/w13_rom_fabric.v) → [MAC](w13_mac_engine.v) → [dot product](w13_dot.vh) |
+| Tiled | [Tiled ROM and MAC fabric](tiled/w13_tiled_rom_mac_fabric.v) |
+| V2 | [Ping-pong fabric](v2/w13_v2_pingpong_fabric.v) → [V2 MAC](v2/w13_v2_mac_engine.v) |
+| Recurrent vector math | [Vector unit](w13_vector_wkv.v) |
+| Host-assisted FPGA story demo | [UART](../fpga/arty/arty_top.v) → [packet parser](../fpga/arty/story_packet.v) → [vocabulary head](../fpga/arty/vocab_head.v) |
+| Later autonomous controller experiment | [W14 top](../w14/rtl/w14_caravel_core.sv) and [tests](../w14/README.md) |
+
+Read the [W13 simulation notes](../W13.md) before compiling. Use one implementation at a time. The two-line entry files include the common controller. The story demo runs the final scoring layer through separate sequential RTL.
 
 ## Follow one input through the MAC
 
@@ -28,11 +39,11 @@ sigmoid, tanh and decay paths are piecewise-linear approximations.
 
 ## Check the refactor
 
-From a Git clone with the original commit in its history, run
-`bash rtl/check_arithmetic.sh`. It needs Bash, Git, Yosys, Icarus Verilog,
+From the repository root, run
+`bash rtl/check_arithmetic.sh`. It needs Bash, Yosys, Icarus Verilog,
 Verilator, Make and a C++ compiler. Temporary build files are cleaned up.
 
-- Yosys checks both modules against commit `fb0d928` using normalized resets
+- Yosys checks both modules against [the original sources](../sim/original) from commit `fb0d928` using normalized resets
   and sequential induction. Any unresolved equivalence point fails the run.
 - The side-by-side simulation checks 20,000 cycles including resets, signed
   extremes, accumulator wrap, all eight vector operations and scale shifts.

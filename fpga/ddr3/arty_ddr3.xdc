@@ -1,0 +1,11 @@
+# Digilent Arty-A7-100-Master.xdc. MIG supplies all DDR pin and timing constraints.
+set_property PACKAGE_PIN E3  [get_ports clk100]
+set_property PACKAGE_PIN D9  [get_ports btn0]
+set_property PACKAGE_PIN H5  [get_ports {led[0]}]
+set_property PACKAGE_PIN J5  [get_ports {led[1]}]
+set_property PACKAGE_PIN T9  [get_ports {led[2]}]
+set_property PACKAGE_PIN T10 [get_ports {led[3]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {clk100 btn0 led[*]}]
+create_clock -name board_clk -period 10.000 [get_ports clk100]
+set_false_path -from [get_ports btn0]
+set_false_path -to [get_ports {led[*]}]

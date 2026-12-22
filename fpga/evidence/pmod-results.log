@@ -1,0 +1,10 @@
+PASS SPI 132-byte write, 256 reads, stalled clocks, partial and overlong transfers
+../tb_spi.sv:112: $finish called at 913810 (1s)
+PASS I2C write, repeated START, chunked reads, busy retry, stretch and recovery
+../tb_i2c.sv:178: $finish called at 2633946 (1s)
+PASS 5 MHz SPI mode 0, 4096/4096 scores and frame including checksum
+PASS 100 kHz I2C target 0x42, 513 chunks, 4096/4096 scores and framing
+- ../tb_pmod.sv:113: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01
+- Verilator: $finish at 2s; walltime 28.509 s; speed 55.961 ms/s
+- Verilator: cpu 28.400 s on 1 threads; allocated 2 MB

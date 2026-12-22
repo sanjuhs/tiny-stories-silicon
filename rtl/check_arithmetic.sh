@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
-# Compare the RTL under review with the original implementation in Git.
+# Compare the RTL under review with the original implementation from the first public snapshot.
 set -euo pipefail
 cd "$(dirname "$0")"
-base=fb0d928753d7e13a6d35643d0db0edc26c5ece4a
 rtl=.
 work=$(mktemp -d "${TMPDIR:-/tmp}/w13-check.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 for module in w13_mac_engine w13_vector_wkv; do
     file="$module.v"
-    git show "$base:rtl/$file" > "$work/$file"
+    cp "../sim/original/$file.orig" "$work/$file"
     verilator --lint-only "$rtl/$file"
     yosys -ql "$work/proof.log" -p "
         read_verilog $work/$file; rename $module gold

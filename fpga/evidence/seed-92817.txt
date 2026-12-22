@@ -1,0 +1,35 @@
+Synthetic fixture created. Use this for interface checks only.
+PASS UART CLKS=8: 256 contiguous bytes, reset, false start, break, recovery
+PASS UART CLKS=100: 256 contiguous bytes, reset, false start, break, recovery
+../tb_uart.sv:9: $finish called at 523856 (1s)
+PASS UART timeout, boundary checksum and distinct next projection
+- ../tb_timeout.sv:78: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01
+- Verilator: $finish at 12us; walltime 1.091 s; speed 11.410 us/s
+- Verilator: cpu 1.085 s on 1 threads; allocated 2 MB
+PASS 4096/4096 scores and frame bytes matched the local test fixture
+PASS row=1108 column=0 weight=7->6 original=172708 predicted=171965 RTL=171965 unchanged=4095 restored=4096
+PASS 4096/4096 scores and frame bytes matched the local test fixture
+PASS serial client via pseudo-terminal to RTL. No USB hardware involved.
+PASS F2 CL ports, main reset, IDs and status (no PCIe model)
+PASS OCL reset, decode, strobes, split writes and backpressure
+OCL request=1 cycles=2171718 reads=16385 writes=130 transactions=16515 scores=4096
+PASS 4096/4096 scores and frame bytes matched the local test fixture
+PASS W13 slot 0, 4096/4096 scores matched and idle
+PASS offline SDK probe, seven fault cases and recovery without reset
+PASS SPI 132-byte write, 256 reads, stalled clocks, partial and overlong transfers
+../tb_spi.sv:112: $finish called at 913810 (1s)
+PASS I2C write, repeated START, chunked reads, busy retry, stretch and recovery
+../tb_i2c.sv:178: $finish called at 2633946 (1s)
+PASS 5 MHz SPI mode 0, 4096/4096 scores and frame including checksum
+PASS 100 kHz I2C target 0x42, 513 chunks, 4096/4096 scores and framing
+- ../tb_pmod.sv:113: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01
+- Verilator: $finish at 2s; walltime 29.521 s; speed 54.042 ms/s
+- Verilator: cpu 29.488 s on 1 threads; allocated 2 MB
+- V e r i l a t i o n   R e p o r t: Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260701
+- Verilator: Built from 0.036 MB sources in 2 modules, into 0.020 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.005 s (elab=0.000, cvt=0.002, bld=0.000); cpu 0.004 s on 1 threads; allocated 9.859 MB
+PASS 2097152 bytes x 2 patterns, calibration, AW/W reordering, AXI stalls
+PASS timeout, calibration loss, reset, write error, corruption, read error, RLAST and RID
+tb_sweep.sv:110: $finish called at 11971720000 (1ps)

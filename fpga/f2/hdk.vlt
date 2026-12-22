@@ -1,0 +1,5 @@
+`verilator_config
+// The unused AWS DDR template omits AWUSER/ARUSER and the AWS PCIM
+// tie-off template drives the two 55-bit USER ports with 19-bit zeros.
+lint_off -rule PINMISSING -file "*/interfaces/unused_ddr_template.inc"
+lint_off -rule WIDTHEXPAND -file "*/interfaces/unused_pcim_template.inc"
